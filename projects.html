@@ -117,6 +117,27 @@
             <a href="https://github.com/reedlaker1-ctrl/ros2-camera-tracker" class="card-link" target="_blank" rel="noopener">View on GitHub &rarr;</a>
           </div>
 
+          <div class="card">
+            <h3>Greed Machine &mdash; Q-Learning Dice Agent <span class="tag">In progress</span></h3>
+            <p>
+              A reinforcement-learning exercise: an agent that learns when to keep dice,
+              roll again or bank in a two-player, push-your-luck dice game. Built to learn
+              tabular Q-learning and how quickly the state space grows.
+            </p>
+            <ul class="timeline-details">
+              <li>Custom game engine in Python: six-faced custom dice, scoring combinations, legal-move generation and a full two-player game loop.</li>
+              <li>Tabular Q-learning with epsilon-greedy self-play. The state tracks both players' scores, the points banked this turn and the dice remaining.</li>
+              <li>Evaluation script that trains in chunks and measures win rate against a fixed bank-at-threshold baseline.</li>
+              <li>Next: solve the game exactly with dynamic programming and use that optimal policy as a benchmark for the learned one.</li>
+            </ul>
+            <div class="card-tags" style="margin-top: 1.25rem;">
+              <span class="tag">Python</span>
+              <span class="tag">Reinforcement learning</span>
+              <span class="tag">Q-learning</span>
+            </div>
+            <a href="https://github.com/reedlaker1-ctrl/Greed--Machine" class="card-link" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+          </div>
+
         </div>
       </div>
     </div>
