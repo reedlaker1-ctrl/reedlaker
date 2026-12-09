@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Reed Laker</title>
+  <meta name="description" content="Personal engineering projects by Reed Laker: a woodwind harmonic analyzer built on a Raspberry Pi Pico, and a modular ROS 2 pan-tilt camera tracker.">
+  <meta property="og:title" content="Projects | Reed Laker">
+  <meta property="og:description" content="A woodwind harmonic analyzer (Raspberry Pi Pico, FFT, 3D-printed case) and a modular ROS 2 pan-tilt camera tracker (Python, OpenCV).">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script>
+    (function() {
+      var saved = localStorage.getItem('theme');
+      if (saved) {
+        document.documentElement.setAttribute('data-theme', saved);
+      } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="container">
+      <a href="/" class="nav-logo">RL</a>
+      <ul class="nav-links">
+        <li><a href="/#about">Portfolio</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" aria-label="Toggle theme">
+          <span class="theme-icon"></span>
+        </button>
+        <button class="hamburger" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-layout">
+        <div class="hero-content">
+          <h1>Personal Projects</h1>
+          <p class="subtitle">Hardware &middot; Firmware &middot; Robotics Software</p>
+          <p class="bio">
+            Things I build to learn how whole systems fit together, from sensor and
+            circuit to software and enclosure. Two recent ones are below.
+          </p>
+          <a href="#projects" class="btn">See the projects &darr;</a>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator"></div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="projects">
+    <div class="container">
+      <div class="reveal">
+        <h2 class="section-heading">Projects</h2>
+        <div class="card-grid">
+
+          <div class="card">
+            <h3>Harmonic Tuner &mdash; Woodwind Analyzer</h3>
+            <p>
+              A compact instrument tuner that also shows an instrument's tone. It listens
+              through a microphone, finds the pitch, and displays how strongly each harmonic
+              is present. Built for the woodwinds I play (clarinet, saxophone, flute) and
+              developed as an electronics course project.
+            </p>
+            <ul class="timeline-details">
+              <li>Signal chain: electret microphone module, analog low-pass filter (Sallen-Key, op-amp), then the Raspberry Pi Pico's ADC.</li>
+              <li>Firmware: windowed 2048-sample FFT on the Pico to estimate pitch and the first eight harmonics.</li>
+              <li>Two displays: a small OLED shows the note name, cents offset and frequency; a color TFT switches between harmonic bars and a 0&ndash;5 kHz spectrum with a button.</li>
+              <li>Hardware: circuit designed in KiCad, with a two-part 3D-printed case (body and cap).</li>
+            </ul>
+            <div class="card-tags" style="margin-top: 1.25rem;">
+              <span class="tag">Raspberry Pi Pico</span>
+              <span class="tag">Analog filter design</span>
+              <span class="tag">FFT / DSP</span>
+              <span class="tag">KiCad</span>
+              <span class="tag">3D printing</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>ROS 2 Pan-Tilt Camera Tracker</h3>
+            <p>
+              A modular ROS 2 stack in which a camera on a pan-tilt mount keeps a target
+              centered. Built simulation-first so the same nodes can later drive real servos
+              and serve as a reusable base for a small rover. Developed as a free-coding
+              project for CS 111 at BYU.
+            </p>
+            <ul class="timeline-details">
+              <li>Separate nodes for the target source, the controller and a simulated servo, connected by documented topics (normalized target offset, found flag, absolute pan/tilt commands).</li>
+              <li>OpenCV color tracking: HSV threshold, largest-blob selection and a normalized offset from the image center, run on recorded video.</li>
+              <li>Proportional controller with a lost-target timeout and angle limits; the simulated servo adds a rate limit and physical limits.</li>
+              <li>Parameters and launch files, plus a README with the interface table and design decisions. Real servo hardware is a planned extension.</li>
+            </ul>
+            <div class="card-tags" style="margin-top: 1.25rem;">
+              <span class="tag">ROS 2</span>
+              <span class="tag">Python</span>
+              <span class="tag">OpenCV</span>
+              <span class="tag">Control</span>
+            </div>
+            <a href="https://github.com/reedlaker1-ctrl/ros2-camera-tracker" class="card-link" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <div class="reveal">
+        <h2 class="section-heading">Get in Touch</h2>
+        <p class="contact-note">Happy to talk through any of these</p>
+        <div class="contact-links">
+          <a href="mailto:reed.laker1@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/reed-laker/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/reedlaker1-ctrl" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.9rem;">
+        <span>&copy; 2026 Reed Laker</span>
+        <a href="/">Back to Portfolio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
